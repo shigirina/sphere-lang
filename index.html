@@ -83,17 +83,17 @@
         }
         .hero-icon { font-size: 3rem; }
 
+        /* ИСПРАВЛЕНИЕ: Вкладки переносятся, без скроллинга */
         .tabs-nav {
             display: flex;
-            gap: 10px;
-            overflow-x: auto;
+            flex-wrap: wrap;
+            gap: 8px;
             padding-bottom: 10px;
-            scrollbar-width: thin;
         }
         .tab-btn {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            padding: 12px 20px;
+            padding: 10px 14px;
             border-radius: 12px;
             cursor: pointer;
             font-weight: 600;
@@ -102,7 +102,8 @@
             transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            font-size: 0.9rem;
         }
         .tab-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
         .tab-btn.active {
@@ -755,56 +756,4 @@
             alert("Файл " + src + " еще не загружен. Поместите его в папку images/");
         }
 
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
-        }
-
-        document.getElementById('themeBtn').addEventListener('click', () => {
-            const body = document.body;
-            const isDark = body.getAttribute('data-theme') === 'dark';
-            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            document.getElementById('themeBtn').textContent = isDark ? '🌙 Тема' : '☀️ Тема';
-        });
-
-        function generateConsPrompt() {
-            const lang = document.getElementById('consLang').value;
-            const level = document.getElementById('consLevel').value;
-            const topic = document.getElementById('consTopic').value || '[укажите тему урока]';
-            const format = document.getElementById('consFormat').value;
-            const output = document.getElementById('consOutput').value;
-            
-            let basePrompt = "";
-            if (format.includes("упражнение")) basePrompt = "Создай серию упражнений";
-            else if (format.includes("текста")) basePrompt = "Адаптируй предоставленный текст";
-            else if (format.includes("эссе")) basePrompt = "Проверь и оцени письменную работу";
-            else if (format.includes("диалога")) basePrompt = "Напиши сценарий диалога";
-            else if (format.includes("квиза")) basePrompt = "Сгенерируй вопросы для викторины";
-            else if (format.includes("HTML")) basePrompt = "Напиши HTML/JS код для";
-            else basePrompt = "Подготовь материал:";
-
-            const result = `${basePrompt} на языке: ${lang} по теме: "${topic}".
-Целевая аудитория: ${level}.
-Тип материала: ${format}.
-Требуемый формат вывода: ${output}.
-Добавь методические рекомендации для учителя.`;
-
-            document.getElementById('consResult').textContent = result;
-        }
-
-        window.addEventListener('hashchange', () => {
-            const hash = window.location.hash.substring(1);
-            if (TABS.find(t => t.id === hash)) {
-                currentTab = hash;
-                renderApp();
-            }
-        });
-
-        if(window.location.hash) {
-            const hash = window.location.hash.substring(1);
-            if(TABS.find(t=>t.id===hash)) currentTab = hash;
-        }
-
-        renderApp();
-    </script>
-</body>
-</html>
+        function closeLightbox()
