@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МО иностранных языков · Точка ИИ</title>
+    <meta name="description" content="Методическое объединение ЧОУ «Точка будущего». Упражнения, аудио, квизы.">
+    <style>
+        :root {
+            --bg: #f2f2f2;
+            --text: #1d1d1f;
+            --text-muted: #6e6e73;
+            --card-bg: #ffffff;
+            --hero-acc: #0071e3;
+            --border: #d2d2d7;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --zoom: 1;
+        }
+
+        [data-theme="dark"] {
+            --bg: #161616;
+            --text: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --card-bg: #2c2c2e;
+            --border: #3a3a3c;
+            --shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+            zoom: var(--zoom);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            background-color: #1d1d1f;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: bold; font-size: 1.2rem; cursor: pointer; }
+        .theme-toggle { background: none; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 5px 10px; border-radius: 20px; cursor: pointer; }
+
+        .hero {
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .hero-left { flex: 1; }
+        .kicker { color: var(--hero-acc); text-transform: uppercase; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; letter-spacing: 0.5px; }
+        .hero-title-wrap { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .hero-line { width: 4px; height: 40px; background-color: var(--hero-acc); border-radius: 2px; }
+        .hero-title { font-size: 2.5rem; font-weight: 700; line-height: 1.1; }
+        .hero-sub { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; }
+        .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+        .chip { background: var(--card-bg); border: 1px solid var(--border); padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; color: var(--text); }
+
+        .hero-right {
+            width: 120px;
+            height: 120px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .hero-icon { font-size: 3rem; }
+
+        .tabs-nav {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .tab-btn.active {
+            background: var(--hero-acc);
+            color: white;
+            border-color: var(--hero-acc);
+        }
+
+        .content-area {
+            padding: 20px 0 30px;
+            min-height: 400px;
+        }
+
+        .intro-text {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            border-left: 3px solid var(--hero-acc);
+            padding-left: 15px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--hero-acc);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card-header { display: flex; align-items: center; gap: 10px; }
+        .card-icon { font-size: 1.5rem; }
+        .card-title { font-size: 1.2rem; font-weight: 700; }
+        .card-desc { font-size: 0.95rem; color: var(--text-muted); }
+
+        .steps-list { list-style: none; counter-reset: step-counter; }
+        .steps-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .steps-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--hero-acc);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .terms-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .terms-table td { padding: 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .terms-table tr:last-child td { border-bottom: none; }
+        .term-name { font-weight: 600; width: 40%; }
+
+        .links-group { display: flex; flex-direction: column; gap: 8px; }
+        .link-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--hero-acc);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .link-item:hover { text-decoration: underline; }
+
+        .prompt-block {
+            background: rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            display: none;
+            margin-top: 10px;
+        }
+        .prompt-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-small {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .btn-small:hover { background: var(--bg); }
+
+        .shots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .shot-placeholder {
+            aspect-ratio: 16/9;
+            background: var(--bg);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .shot-img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; cursor: pointer; }
+        .shot-cap { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; text-align: center; }
+
+        .constructor {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid var(--border);
+        }
+        .cons-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+        }
+        .cons-result {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            min-height: 100px;
+            white-space: pre-wrap;
+            border: 1px solid var(--border);
+        }
+
+        .lightbox {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 8px; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; color: white; font-size: 2rem; cursor: pointer; }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; }
+            .hero-right { align-self: flex-end; margin-top: -60px; }
+            .hero-title { font-size: 1.8rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .shots-grid { grid-template-columns: 1fr; }
+            footer p { margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo" onclick="window.location.href='https://mmmaslikov.github.io/mift/'">Точка ИИ</div>
+            <button class="theme-toggle" id="themeBtn">🌙 Тема</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-left">
+                <div class="kicker" id="heroKicker"></div>
+                <div class="hero-title-wrap">
+                    <div class="hero-line"></div>
+                    <h1 class="hero-title" id="heroTitle"></h1>
+                </div>
+                <p class="hero-sub" id="heroSub"></p>
+                <div class="chips" id="heroChips"></div>
+            </div>
+            <div class="hero-right">
+                <span class="hero-icon" id="heroIcon"></span>
+            </div>
+        </section>
+
+        <nav class="tabs-nav" id="tabsNav"></nav>
+
+        <section class="content-area" id="contentArea"></section>
+
+        <section class="constructor" id="constructorSection">
+            <h3 style="margin-bottom: 15px;">Конструктор промтов для уроков</h3>
+            <div class="cons-form">
+                <div class="form-group">
+                    <label>Язык</label>
+                    <select id="consLang">
+                        <option value="английский">Английский</option>
+                        <option value="немецкий">Немецкий</option>
+                        <option value="французский">Французский</option>
+                        <option value="испанский">Испанский</option>
+                        <option value="китайский">Китайский</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Класс / Уровень</label>
+                    <select id="consLevel">
+                        <option value="1 класс">1 класс</option>
+                        <option value="2 класс">2 класс</option>
+                        <option value="3 класс">3 класс</option>
+                        <option value="4 класс">4 класс</option>
+                        <option value="5 класс">5 класс</option>
+                        <option value="6 класс">6 класс</option>
+                        <option value="7 класс">7 класс</option>
+                        <option value="8 класс">8 класс</option>
+                        <option value="9 класс">9 класс</option>
+                        <option value="10 класс">10 класс</option>
+                        <option value="11 класс">11 класс</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                        <option value="C2">C2</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Тема урока</label>
+                    <input type="text" id="consTopic" placeholder="Например: Past Simple, Еда, Путешествия">
+                </div>
+                <div class="form-group">
+                    <label>Тип задания</label>
+                    <select id="consFormat">
+                        <option value="Грамматическое упражнение">Грамматическое упражнение</option>
+                        <option value="Адаптация текста">Адаптация текста</option>
+                        <option value="Проверка эссе/письма">Проверка эссе/письма</option>
+                        <option value="Сценарий диалога">Сценарий диалога</option>
+                        <option value="Вопросы для квиза">Вопросы для квиза</option>
+                        <option value="HTML-рабочий лист">HTML-рабочий лист</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Формат вывода</label>
+                    <select id="consOutput">
+                        <option value="Текст с пояснениями">Текст с пояснениями</option>
+                        <option value="Таблица">Таблица</option>
+                        <option value="HTML-код">HTML-код</option>
+                        <option value="Список с ключами">Список с ключами</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-small" style="width: 100%; padding: 10px;" onclick="generateConsPrompt()">Сгенерировать промт</button>
+            <div class="cons-result" id="consResult" style="margin-top: 15px;">Нажмите кнопку выше...</div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p id="footerHead"></p>
+            <p>© 2026 ЧОУ «Точка будущего» · Каталог «Точка ИИ»</p>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img src="" alt="Preview" id="lightboxImg">
+    </div>
+
+    <script>
+        const MO = {
+            id: "lang",
+            title: "Иностранные языки",
+            full: "МО иностранных языков",
+            sub: ["Методическое объединение ЧОУ «Точка будущего»", "Страница каталога «Точка ИИ»"],
+            head: "Денисов Егор, Шигарова Ирина",
+            icon: "globe",
+            color: "#30d158",
+            colorDark: "#30d158",
+            chips: "Упражнения, аудио, квизы"
+        };
+
+        const ICONS = {
+            globe: "🌍",
+            rocket: "🚀",
+            target: "🎯",
+            book: "📚",
+            film: "🎬",
+            game: "🎮",
+            chart: "📊",
+            link: "🔗",
+            copy: "📋",
+            open: "↗️"
+        };
+
+        const TABS = [
+            { id: "start", title: "С чего начать", icon: "rocket" },
+            { id: "prompts", title: "Промты и сервисы", icon: "target" },
+            { id: "lessons", title: "Уроки и материалы", icon: "book" },
+            { id: "media", title: "Аудио и Видео", icon: "film" },
+            { id: "quizzes", title: "Квизы и интерактив", icon: "game" },
+            { id: "analysis", title: "Методический анализ", icon: "chart" }
+        ];
+
+        const CONTENT = {
+            start: {
+                intro: "Коллега, нейросеть — это ваш ассистент, который берет на себя рутину, но финальное слово всегда за вами. Здесь мы собрали базу для безопасного старта.",
+                cards: [
+                    {
+                        icon: "book",
+                        title: "Мини-словарь",
+                        desc: "Базовые понятия для общения с ИИ.",
+                        terms: [
+                            ["Нейросеть", "Программа, обученная на больших данных, способная генерировать текст, код, изображения."],
+                            ["Чат-бот", "Интерфейс для диалога с нейросетью (Qwen, GigaChat)."],
+                            ["Промт", "Запрос или инструкция, которую вы даете нейросети."],
+                            ["Генерация", "Процесс создания нового контента ИИ."],
+                            ["Сервис", "Платформа, предоставляющая доступ к моделям ИИ."]
+                        ]
+                    },
+                    {
+                        icon: "target",
+                        title: "Правила хорошего промта",
+                        desc: "Три элемента эффективного запроса.",
+                        steps: [
+                            "Роль и аудитория: 'Ты учитель английского. Напиши текст для 5 класса.'",
+                            "Задача: 'Составь 5 вопросов по тексту ниже.'",
+                            "Ограничение/Пример: 'Ответы должны быть краткими, не более 1 предложения.'"
+                        ]
+                    },
+                    {
+                        icon: "rocket",
+                        title: "Безопасность и этика",
+                        desc: "Что нельзя загружать в открытые сети.",
+                        steps: [
+                            "Никогда не передавайте ФИО, оценки, фото учеников.",
+                            "Публикуйте результаты только с согласия родителей.",
+                            "Любой результат ИИ проверяет человек (учитель)."
+                        ],
+                        links: [{ label: "Раздел Безопасность на главной", url: "#safety", same: true }]
+                    },
+                    {
+                        icon: "film",
+                        title: "Интерфейс чата",
+                        desc: "Как выглядит базовый запрос.",
+                        shots: [{ file: "images/shot-lang-1.png", cap: "Интерфейс чата с нейросетью: пример корректного базового запроса" }]
+                    }
+                ]
+            },
+            prompts: {
+                intro: "Универсальные шаблоны для работы с текстами и проверкой знаний. Замените плейсхолдеры на свои данные.",
+                cards: [
+                    {
+                        icon: "book",
+                        title: "Адаптация текста (CEFR)",
+                        desc: "Упрощение аутентичных статей под уровень учеников.",
+                        prompt: "Действуй как методист по иностранным языкам. Адаптируй следующий текст на [укажите язык] для уровня [A1-C2]. Сохрани смысл, но используй лексику, соответствующую уровню. Выдели жирным новые слова.\n\nТекст: [Вставьте текст]",
+                        links: [
+                            { label: "Qwen", url: "https://chat.qwen.ai/", same: false },
+                            { label: "GigaChat", url: "https://gigachat.ru/", same: false },
+                            { label: "DeepSeek", url: "https://chat.deepseek.com/", same: false },
+                            { label: "Ассистент преподавателя", url: "https://edu-assist.ru/teacher?ysclid=mxvqtffedk10069505", same: false }
+                        ],
+                        shots: [{ file: "images/shot-lang-2.png", cap: "Пример адаптации аутентичного текста под уровень" }]
+                    },
+                    {
+                        icon: "target",
+                        title: "Проверка эссе/письма",
+                        desc: "Рецензия с критериями и рекомендациями.",
+                        prompt: "Проверь письмо ученика на [укажите язык] (уровень [A1-C2]). Оцени по критериям: Task Achievement, Coherence, Vocabulary, Grammar. Дай мягкую обратную связь и исправь ошибки.\n\nТекст письма: [Вставьте текст]",
+                        shots: [{ file: "images/shot-lang-8.png", cap: "Пример проверки эссе с критериями оценки и обратной связью" }]
+                    },
+                    {
+                        icon: "game",
+                        title: "Генерация упражнений",
+                        desc: "Задания на грамматику и лексику.",
+                        prompt: "Создай 5 упражнений на отработку темы '[тема]' для [укажите язык], уровень [A1-C2]. Включи: 1) заполнение пропусков, 2) перевод фраз, 3) составление предложений. Добавь ключи.",
+                        shots: [{ file: "images/shot-lang-9.png", cap: "Сгенерированные грамматические упражнения с ключами" }]
+                    }
+                ]
+            },
+            lessons: {
+                intro: "Инструменты для подготовки уроков и раздаточных материалов.",
+                cards: [
+                    {
+                        icon: "book",
+                        title: "Lesson Plan (Тайминг)",
+                        desc: "Пошаговый план урока с целями.",
+                        steps: [
+                            "Определите цель урока и целевую лексику.",
+                            "Запросите у ИИ структуру: Warm-up, Presentation, Practice, Production.",
+                            "Добавьте тайминг для каждого этапа (например, 5 мин, 10 мин).",
+                            "Проверьте наличие разнообразия активностей (pair work, individual)."
+                        ],
+                        shots: [{ file: "images/shot-lang-3.png", cap: "Lesson plan с таймингом и целями" }]
+                    },
+                    {
+                        icon: "target",
+                        title: "Рабочий лист (Worksheet)",
+                        desc: "Структура заданий для печати.",
+                        prompt: "Создай структуру рабочего листа для [укажите язык], тема '[тема]', уровень [класс/уровень]. Включи заголовок, инструкцию, 3 блока заданий разных типов, рефлексивный вопрос в конце.",
+                        shots: [{ file: "images/shot-lang-4.png", cap: "Текстовая структура рабочего листа" }]
+                    },
+                    {
+                        icon: "link",
+                        title: "Презентации",
+                        desc: "Сервисы для быстрого создания визуальных материалов.",
+                        links: [
+                            { label: "Gamma App", url: "https://gamma.app/", same: false },
+                            { label: "Prezi", url: "https://prezi.com/", same: false }
+                        ]
+                    }
+                ]
+            },
+            media: {
+                intro: "Создание аудиоконтента, песен и видео с аватарами для вовлечения учеников.",
+                cards: [
+                    {
+                        icon: "film",
+                        title: "Текст песни для Suno",
+                        desc: "Генерация lyrics с нужной лексикой.",
+                        prompt: "Напиши текст песни на [укажите язык] в жанре [Pop/Rock/Folk]. Используй следующую лексику и грамматические конструкции: [список слов/грамматика]. Структура: Verse 1, Chorus, Verse 2, Chorus, Bridge.",
+                        links: [
+                            { label: "Suno AI", url: "https://suno.com/", same: false }
+                        ],
+                        shots: [{ file: "images/shot-lang-10.png", cap: "Интерфейс Suno AI с промтом для генерации песни" }]
+                    },
+                    {
+                        icon: "rocket",
+                        title: "Алгоритм создания медиа",
+                        desc: "От скрипта до видео.",
+                        steps: [
+                            "Напишите сценарий диалога или текст песни через LLM.",
+                            "Сгенерируйте аудио в Zvukogram/ElevenLabs (выберите голоса).",
+                            "Для видео используйте Vidnoz/Visper: загрузите текст/аудио, выберите аватара.",
+                            "Смонтируйте итоговый ролик."
+                        ],
+                        links: [
+                            { label: "Zvukogram", url: "https://zvukogram.com/", same: false },
+                            { label: "ElevenLabs", url: "https://elevenlabs-online.ru/", same: false },
+                            { label: "Vidnoz", url: "https://www.vidnoz.com/", same: false },
+                            { label: "Visper", url: "https://visper.tech/", same: false }
+                        ],
+                        shots: [{ file: "images/shot-lang-5.png", cap: "Интерфейс генератора речи/видео" }]
+                    }
+                ]
+            },
+            quizzes: {
+                intro: "Интерактивные тесты и игры. Генерация кода для самостоятельного размещения.",
+                cards: [
+                    {
+                        icon: "game",
+                        title: "Вопросы для LearningApps/CoreApp",
+                        desc: "Готовый формат для импорта.",
+                        prompt: "Создай 10 вопросов по теме '[тема]' для [укажите язык]. Формат: Вопрос | Вариант 1 | Вариант 2 | Правильный ответ | Пояснение. Подготовь всё для импорта в [указанный сервис: LearningApps или CoreApp]."
+                    },
+                    {
+                        icon: "code",
+                        title: "HTML-квиз / Рабочий лист",
+                        desc: "Простой интерактив без внешних платформ.",
+                        prompt: "Напиши HTML+JS код простого теста из 5 вопросов по теме '[тема]' для [укажите язык]. Вопросы должны появляться по одному, после ответа показывать правильный вариант и счетчик очков.",
+                        shots: [{ file: "images/shot-lang-6.png", cap: "Пример HTML-квиза" }]
+                    }
+                ]
+            },
+            analysis: {
+                intro: "Обработка результатов и методическая экспертиза материалов и уроков.",
+                cards: [
+                    {
+                        icon: "chart",
+                        title: "Анализ ошибок (Контрольные)",
+                        desc: "Выявление пробелов в знаниях.",
+                        prompt: "Проанализируй список типичных ошибок учеников в работе по теме '[тема]' ([укажите язык]). Сгруппируй их по категориям (лексика, грамматика, орфография) и предложи 3 упражнения для коррекции каждой группы.",
+                        shots: [{ file: "images/shot-lang-7.png", cap: "Анализ типичных ошибок" }]
+                    },
+                    {
+                        icon: "book",
+                        title: "Методический анализ урока",
+                        desc: "Экспертиза lesson plan.",
+                        prompt: "Оцени этот план урока с точки зрения методистики: соответствие целей и заданий, логика этапов, время на речь учеников (STT vs TTT), разнообразие форм работы. Предложи улучшения.\n\nПлан: [Вставьте план]",
+                        shots: [{ file: "images/shot-lang-11.png", cap: "Методический анализ плана урока" }]
+                    },
+                    {
+                        icon: "film",
+                        title: "Анализ урока (Аудио)",
+                        desc: "Алгоритм работы с записью занятия.",
+                        steps: [
+                            "Запишите аудио урока или используйте готовую запись.",
+                            "Загрузите аудиофайл или его текстовую расшифровку (транскрипт) в сервис.",
+                            "Добавьте промт: 'Проанализируй транскрипт урока. Оцени соотношение речи учителя и учеников (TTT/STT), количество открытых вопросов, этапы урока и дай 3 рекомендации по улучшению'.",
+                            "Получите структурированный отчет для рефлексии."
+                        ],
+                        links: [
+                            { label: "Ассистент преподавателя (edu-assist.ru)", url: "https://edu-assist.ru/", same: false }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let currentTab = 'start';
+
+        function renderApp() {
+            document.getElementById('heroKicker').textContent = MO.full;
+            document.getElementById('heroTitle').textContent = MO.title;
+            document.getElementById('heroSub').innerHTML = MO.sub.join('<br>');
+            document.getElementById('heroIcon').textContent = ICONS[MO.icon] || "✨";
+            
+            const chipsContainer = document.getElementById('heroChips');
+            chipsContainer.innerHTML = '';
+            MO.chips.split(', ').forEach(chip => {
+                const span = document.createElement('span');
+                span.className = 'chip';
+                span.textContent = chip;
+                chipsContainer.appendChild(span);
+            });
+
+            document.getElementById('footerHead').textContent = MO.head;
+
+            const tabsNav = document.getElementById('tabsNav');
+            tabsNav.innerHTML = '';
+            TABS.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.className = `tab-btn ${tab.id === currentTab ? 'active' : ''}`;
+                btn.onclick = () => switchTab(tab.id);
+                btn.innerHTML = `<span>${ICONS[tab.icon]}</span> ${tab.title}`;
+                tabsNav.appendChild(btn);
+            });
+
+            renderContent(currentTab);
+        }
+
+        function switchTab(id) {
+            currentTab = id;
+            window.location.hash = id;
+            renderApp();
+        }
+
+        function renderContent(tabId) {
+            const area = document.getElementById('contentArea');
+            const data = CONTENT[tabId];
+            if (!data) return;
+
+            let html = `<div class="intro-text">${data.intro}</div><div class="cards-grid">`;
+            
+            data.cards.forEach(card => {
+                html += `<div class="card">`;
+                html += `<div class="card-header"><span class="card-icon">${ICONS[card.icon] || '💡'}</span><h3 class="card-title">${card.title}</h3></div>`;
+                if (card.desc) html += `<p class="card-desc">${card.desc}</p>`;
+
+                if (card.steps && card.steps.length > 0) {
+                    html += `<ul class="steps-list">`;
+                    card.steps.forEach(s => html += `<li>${s}</li>`);
+                    html += `</ul>`;
+                }
+
+                if (card.terms && card.terms.length > 0) {
+                    html += `<table class="terms-table">`;
+                    card.terms.forEach(t => html += `<tr><td class="term-name">${t[0]}</td><td>${t[1]}</td></tr>`);
+                    html += `</table>`;
+                }
+
+                if (card.links && card.links.length > 0) {
+                    html += `<div class="links-group">`;
+                    card.links.forEach(l => {
+                        const target = l.same ? "_self" : "_blank";
+                        html += `<a href="${l.url}" target="${target}" class="link-item">${l.label} ${ICONS.open}</a>`;
+                    });
+                    html += `</div>`;
+                }
+
+                if (card.prompt) {
+                    const pId = `prompt-${Math.random().toString(36).substr(2, 9)}`;
+                    html += `
+                        <div style="margin-top:auto;">
+                            <button class="btn-small" onclick="togglePrompt('${pId}')">Показать промт</button>
+                            <div id="${pId}" class="prompt-block">${card.prompt}</div>
+                            <div class="prompt-actions">
+                                <button class="btn-small" onclick="copyPrompt('${pId}')">Скопировать</button>
+                                <button class="btn-small" onclick="openInAI('${pId}')">Открыть в Qwen</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (card.shots && card.shots.length > 0) {
+                    html += `<div class="shots-grid">`;
+                    card.shots.forEach(s => {
+                        html += `
+                            <div>
+                                <div class="shot-placeholder" onclick="openLightbox('${s.file}')">
+                                    <span style="font-size:2rem;">🖼️</span>
+                                    <span>${s.file}</span>
+                                </div>
+                                <div class="shot-cap">${s.cap}</div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+
+                html += `</div>`;
+            });
+
+            html += `</div>`;
+            area.innerHTML = html;
+        }
+
+        function togglePrompt(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function copyPrompt(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => alert('Скопировано!'));
+        }
+
+        function openInAI(id) {
+            const text = encodeURIComponent(document.getElementById(id).innerText);
+            window.open(`https://chat.qwen.ai/?q=${text}`, '_blank');
+        }
+
+        function openLightbox(src) {
+            alert("Файл " + src + " еще не загружен. Поместите его в папку images/");
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeBtn').textContent = isDark ? '🌙 Тема' : '☀️ Тема';
+        });
+
+        function generateConsPrompt() {
+            const lang = document.getElementById('consLang').value;
+            const level = document.getElementById('consLevel').value;
+            const topic = document.getElementById('consTopic').value || '[укажите тему урока]';
+            const format = document.getElementById('consFormat').value;
+            const output = document.getElementById('consOutput').value;
+            
+            let basePrompt = "";
+            if (format.includes("упражнение")) basePrompt = "Создай серию упражнений";
+            else if (format.includes("текста")) basePrompt = "Адаптируй предоставленный текст";
+            else if (format.includes("эссе")) basePrompt = "Проверь и оцени письменную работу";
+            else if (format.includes("диалога")) basePrompt = "Напиши сценарий диалога";
+            else if (format.includes("квиза")) basePrompt = "Сгенерируй вопросы для викторины";
+            else if (format.includes("HTML")) basePrompt = "Напиши HTML/JS код для";
+            else basePrompt = "Подготовь материал:";
+
+            const result = `${basePrompt} на языке: ${lang} по теме: "${topic}".
+Целевая аудитория: ${level}.
+Тип материала: ${format}.
+Требуемый формат вывода: ${output}.
+Добавь методические рекомендации для учителя.`;
+
+            document.getElementById('consResult').textContent = result;
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1);
+            if (TABS.find(t => t.id === hash)) {
+                currentTab = hash;
+                renderApp();
+            }
+        });
+
+        if(window.location.hash) {
+            const hash = window.location.hash.substring(1);
+            if(TABS.find(t=>t.id===hash)) currentTab = hash;
+        }
+
+        renderApp();
+    </script>
+</body>
+</html>
