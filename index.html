@@ -1,4 +1,4 @@
-        <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -83,17 +83,17 @@
         }
         .hero-icon { font-size: 3rem; }
 
+        /* Вкладки переносятся без скроллинга */
         .tabs-nav {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
+            gap: 8px;
             padding-bottom: 10px;
         }
         .tab-btn {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            padding: 12px 20px;
+            padding: 10px 14px;
             border-radius: 12px;
             cursor: pointer;
             font-weight: 600;
@@ -102,7 +102,8 @@
             transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            font-size: 0.9rem;
         }
         .tab-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
         .tab-btn.active {
@@ -112,7 +113,7 @@
         }
 
         .content-area {
-            padding: 30px 0;
+            padding: 20px 0 30px;
             min-height: 400px;
         }
 
@@ -226,7 +227,11 @@
             font-size: 0.8rem;
             text-align: center;
             padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
         }
+        .shot-placeholder:hover { border-color: var(--hero-acc); transform: translateY(-2px); }
+        .shot-img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; cursor: pointer; display: block; }
         .shot-cap { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; text-align: center; }
 
         .constructor {
@@ -259,15 +264,62 @@
 
         .lightbox {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.9);
+            background: rgba(0,0,0,0.92);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            padding: 20px;
         }
         .lightbox.active { display: flex; }
-        .lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 8px; }
-        .lightbox-close { position: absolute; top: 20px; right: 20px; color: white; font-size: 2rem; cursor: pointer; }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .lightbox img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .lightbox-caption {
+            color: white;
+            font-size: 0.95rem;
+            text-align: center;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        .lightbox-stub {
+            background: var(--card-bg);
+            color: var(--text);
+            padding: 40px 50px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+        }
+        .lightbox-stub-icon { font-size: 3rem; margin-bottom: 10px; }
+        .lightbox-stub-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+        .lightbox-stub-text { font-size: 0.9rem; color: var(--text-muted); word-break: break-word; }
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+            background: none;
+            border: none;
+            padding: 5px 15px;
+            transition: transform 0.2s;
+        }
+        .lightbox-close:hover { transform: scale(1.2); }
 
         footer {
             padding: 40px 0;
@@ -285,6 +337,7 @@
             .cards-grid { grid-template-columns: 1fr; }
             .shots-grid { grid-template-columns: 1fr; }
             footer p { margin-bottom: 5px; }
+            .lightbox-stub { padding: 30px 20px; }
         }
     </style>
 </head>
@@ -354,7 +407,7 @@
                 </div>
                 <div class="form-group">
                     <label>Тема урока</label>
-                    <input type="text" id="consTopic" placeholder="Например: Past Simple">
+                    <input type="text" id="consTopic" placeholder="Например: Past Simple, Еда, Путешествия">
                 </div>
                 <div class="form-group">
                     <label>Тип задания</label>
@@ -390,9 +443,17 @@
         </div>
     </footer>
 
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-        <img src="" alt="Preview" id="lightboxImg">
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img src="" alt="Preview" id="lightboxImg" style="display:none;">
+            <div class="lightbox-stub" id="lightboxStub" style="display:none;">
+                <div class="lightbox-stub-icon">🖼️</div>
+                <div class="lightbox-stub-title">Изображение не найдено</div>
+                <div class="lightbox-stub-text" id="lightboxStubText"></div>
+            </div>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
     </div>
 
     <script>
@@ -496,14 +557,14 @@
                         title: "Проверка эссе/письма",
                         desc: "Рецензия с критериями и рекомендациями.",
                         prompt: "Проверь письмо ученика на [укажите язык] (уровень [A1-C2]). Оцени по критериям: Task Achievement, Coherence, Vocabulary, Grammar. Дай мягкую обратную связь и исправь ошибки.\n\nТекст письма: [Вставьте текст]",
-                        shots: [{ file: "images/shot-lang-3.png", cap: "Пример проверки эссе с критериями и обратной связью" }]
+                        shots: [{ file: "images/shot-lang-8.png", cap: "Пример проверки эссе с критериями оценки и обратной связью" }]
                     },
                     {
                         icon: "game",
                         title: "Генерация упражнений",
                         desc: "Задания на грамматику и лексику.",
                         prompt: "Создай 5 упражнений на отработку темы '[тема]' для [укажите язык], уровень [A1-C2]. Включи: 1) заполнение пропусков, 2) перевод фраз, 3) составление предложений. Добавь ключи.",
-                        shots: [{ file: "images/shot-lang-4.png", cap: "Пример сгенерированного грамматического упражнения с ключами" }]
+                        shots: [{ file: "images/shot-lang-9.png", cap: "Сгенерированные грамматические упражнения с ключами" }]
                     }
                 ]
             },
@@ -520,19 +581,19 @@
                             "Добавьте тайминг для каждого этапа (например, 5 мин, 10 мин).",
                             "Проверьте наличие разнообразия активностей (pair work, individual)."
                         ],
-                        shots: [{ file: "images/shot-lang-5.png", cap: "Lesson plan с таймингом и целями" }]
+                        shots: [{ file: "images/shot-lang-3.png", cap: "Lesson plan с таймингом и целями" }]
                     },
                     {
                         icon: "target",
                         title: "Рабочий лист (Worksheet)",
                         desc: "Структура заданий для печати.",
                         prompt: "Создай структуру рабочего листа для [укажите язык], тема '[тема]', уровень [класс/уровень]. Включи заголовок, инструкцию, 3 блока заданий разных типов, рефлексивный вопрос в конце.",
-                        shots: [{ file: "images/shot-lang-6.png", cap: "Текстовая структура рабочего листа" }]
+                        shots: [{ file: "images/shot-lang-4.png", cap: "Текстовая структура рабочего листа" }]
                     },
                     {
                         icon: "link",
                         title: "Презентации",
-                        desc: "Где оформить материалы красиво.",
+                        desc: "Сервисы для быстрого создания визуальных материалов.",
                         links: [
                             { label: "Gamma App", url: "https://gamma.app/", same: false },
                             { label: "Prezi", url: "https://prezi.com/", same: false }
@@ -551,7 +612,7 @@
                         links: [
                             { label: "Suno AI", url: "https://suno.com/", same: false }
                         ],
-                        shots: [{ file: "images/shot-lang-8.png", cap: "Интерфейс Suno AI с сгенерированным текстом песни" }]
+                        shots: [{ file: "images/shot-lang-10.png", cap: "Интерфейс Suno AI с промтом для генерации песни" }]
                     },
                     {
                         icon: "rocket",
@@ -569,7 +630,7 @@
                             { label: "Vidnoz", url: "https://www.vidnoz.com/", same: false },
                             { label: "Visper", url: "https://visper.tech/", same: false }
                         ],
-                        shots: [{ file: "images/shot-lang-7.png", cap: "Интерфейс генератора речи/видео" }]
+                        shots: [{ file: "images/shot-lang-5.png", cap: "Интерфейс генератора речи/видео" }]
                     }
                 ]
             },
@@ -580,47 +641,46 @@
                         icon: "game",
                         title: "Вопросы для LearningApps/CoreApp",
                         desc: "Готовый формат для импорта.",
-                        prompt: "Создай 10 вопросов по теме '[тема]' для [укажите язык]. Подготовь всё для импорта в [указанный сервис: LearningApps или CoreApp]. Формат: Вопрос | Вариант 1 | Вариант 2 | Правильный ответ | Пояснение."
+                        prompt: "Создай 10 вопросов по теме '[тема]' для [укажите язык]. Формат: Вопрос | Вариант 1 | Вариант 2 | Правильный ответ | Пояснение. Подготовь всё для импорта в [указанный сервис: LearningApps или CoreApp]."
                     },
                     {
                         icon: "code",
                         title: "HTML-квиз / Рабочий лист",
                         desc: "Простой интерактив без внешних платформ.",
                         prompt: "Напиши HTML+JS код простого теста из 5 вопросов по теме '[тема]' для [укажите язык]. Вопросы должны появляться по одному, после ответа показывать правильный вариант и счетчик очков.",
-                        shots: [{ file: "images/shot-lang-9.png", cap: "Пример HTML-квиза" }]
+                        shots: [{ file: "images/shot-lang-6.png", cap: "Пример HTML-квиза" }]
                     }
                 ]
             },
             analysis: {
-                intro: "Обработка результатов и методическая экспертиза.",
+                intro: "Обработка результатов и методическая экспертиза материалов и уроков.",
                 cards: [
                     {
                         icon: "chart",
                         title: "Анализ ошибок (Контрольные)",
                         desc: "Выявление пробелов в знаниях.",
                         prompt: "Проанализируй список типичных ошибок учеников в работе по теме '[тема]' ([укажите язык]). Сгруппируй их по категориям (лексика, грамматика, орфография) и предложи 3 упражнения для коррекции каждой группы.",
-                        shots: [{ file: "images/shot-lang-10.png", cap: "Анализ типичных ошибок в эссе/контрольной" }]
+                        shots: [{ file: "images/shot-lang-7.png", cap: "Анализ типичных ошибок" }]
                     },
                     {
                         icon: "book",
                         title: "Методический анализ урока",
                         desc: "Экспертиза lesson plan.",
                         prompt: "Оцени этот план урока с точки зрения методистики: соответствие целей и заданий, логика этапов, время на речь учеников (STT vs TTT), разнообразие форм работы. Предложи улучшения.\n\nПлан: [Вставьте план]",
-                        shots: [{ file: "images/shot-lang-11.png", cap: "Методический анализ плана урока нейросетью" }]
+                        shots: [{ file: "images/shot-lang-11.png", cap: "Методический анализ плана урока" }]
                     },
                     {
                         icon: "film",
                         title: "Анализ урока (Аудио)",
-                        desc: "Экспертиза по аудиозаписи занятия.",
+                        desc: "Алгоритм работы с записью занятия.",
                         steps: [
-                            "Запишите аудио урока (или используйте готовую запись).",
-                            "Загрузите аудиофайл в сервис «Ассистент преподавателя».",
-                            "Используйте промт для транскрибации и методического разбора.",
-                            "Получите текстовый отчет с таймингом и рекомендациями."
+                            "Запишите аудио урока или используйте готовую запись.",
+                            "Загрузите аудиофайл или его текстовую расшифровку (транскрипт) в сервис.",
+                            "Добавьте промт: 'Проанализируй транскрипт урока. Оцени соотношение речи учителя и учеников (TTT/STT), количество открытых вопросов, этапы урока и дай 3 рекомендации по улучшению'.",
+                            "Получите структурированный отчет для рефлексии."
                         ],
-                        prompt: "Проанализируй транскрипцию урока. Оцени: соотношение речи учителя и учеников (TTT/STT), выполнение целей урока, логику этапов. Дай 3 конкретные рекомендации учителю.\n\nТранскрипция: [вставьте текст]",
                         links: [
-                            { label: "Ассистент преподавателя", url: "https://edu-assist.ru/", same: false }
+                            { label: "Ассистент преподавателя (edu-assist.ru)", url: "https://edu-assist.ru/", same: false }
                         ]
                     }
                 ]
@@ -675,7 +735,6 @@
             data.cards.forEach(card => {
                 html += `<div class="card">`;
                 html += `<div class="card-header"><span class="card-icon">${ICONS[card.icon] || '💡'}</span><h3 class="card-title">${card.title}</h3></div>`;
-                
                 if (card.desc) html += `<p class="card-desc">${card.desc}</p>`;
 
                 if (card.steps && card.steps.length > 0) {
@@ -718,7 +777,7 @@
                     card.shots.forEach(s => {
                         html += `
                             <div>
-                                <div class="shot-placeholder" onclick="openLightbox('${s.file}')">
+                                <div class="shot-placeholder" onclick="openLightbox('${s.file}', '${s.cap.replace(/'/g, "\\'")}')">
                                     <span style="font-size:2rem;">🖼️</span>
                                     <span>${s.file}</span>
                                 </div>
@@ -751,8 +810,30 @@
             window.open(`https://chat.qwen.ai/?q=${text}`, '_blank');
         }
 
-        function openLightbox(src) {
-            alert("Файл " + src + " еще не загружен. Поместите его в папку images/");
+        function openLightbox(src, cap) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            const stub = document.getElementById('lightboxStub');
+            const stubText = document.getElementById('lightboxStubText');
+            const caption = document.getElementById('lightboxCaption');
+
+            img.style.display = 'none';
+            stub.style.display = 'none';
+            
+            // Пытаемся загрузить изображение
+            img.src = src;
+            img.onload = function() {
+                img.style.display = 'block';
+                stub.style.display = 'none';
+            };
+            img.onerror = function() {
+                img.style.display = 'none';
+                stub.style.display = 'block';
+                stubText.textContent = `Файл "${src}" не найден. Пожалуйста, поместите его в папку images/ рядом с index.html`;
+            };
+
+            caption.textContent = cap || '';
+            lightbox.classList.add('active');
         }
 
         function closeLightbox() {
@@ -782,8 +863,7 @@
             else if (format.includes("HTML")) basePrompt = "Напиши HTML/JS код для";
             else basePrompt = "Подготовь материал:";
 
-            const result = `${basePrompt} на языке: ${lang}.
-Тема урока: ${topic}.
+            const result = `${basePrompt} на языке: ${lang} по теме: "${topic}".
 Целевая аудитория: ${level}.
 Тип материала: ${format}.
 Требуемый формат вывода: ${output}.
