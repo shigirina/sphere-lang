@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+        <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -83,17 +83,17 @@
         }
         .hero-icon { font-size: 3rem; }
 
-        /* ИСПРАВЛЕНИЕ: Вкладки переносятся, без скроллинга */
         .tabs-nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            justify-content: center;
+            gap: 10px;
             padding-bottom: 10px;
         }
         .tab-btn {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            padding: 10px 14px;
+            padding: 12px 20px;
             border-radius: 12px;
             cursor: pointer;
             font-weight: 600;
@@ -102,8 +102,7 @@
             transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.9rem;
+            gap: 8px;
         }
         .tab-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
         .tab-btn.active {
@@ -113,7 +112,7 @@
         }
 
         .content-area {
-            padding: 20px 0 30px;
+            padding: 30px 0;
             min-height: 400px;
         }
 
@@ -227,9 +226,7 @@
             font-size: 0.8rem;
             text-align: center;
             padding: 10px;
-            cursor: pointer;
         }
-        .shot-img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; cursor: pointer; }
         .shot-cap { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; text-align: center; }
 
         .constructor {
@@ -357,7 +354,7 @@
                 </div>
                 <div class="form-group">
                     <label>Тема урока</label>
-                    <input type="text" id="consTopic" placeholder="Например: Past Simple, Еда, Путешествия">
+                    <input type="text" id="consTopic" placeholder="Например: Past Simple">
                 </div>
                 <div class="form-group">
                     <label>Тип задания</label>
@@ -499,14 +496,14 @@
                         title: "Проверка эссе/письма",
                         desc: "Рецензия с критериями и рекомендациями.",
                         prompt: "Проверь письмо ученика на [укажите язык] (уровень [A1-C2]). Оцени по критериям: Task Achievement, Coherence, Vocabulary, Grammar. Дай мягкую обратную связь и исправь ошибки.\n\nТекст письма: [Вставьте текст]",
-                        shots: [{ file: "images/shot-lang-8.png", cap: "Пример проверки эссе с критериями оценки и обратной связью" }]
+                        shots: [{ file: "images/shot-lang-3.png", cap: "Пример проверки эссе с критериями и обратной связью" }]
                     },
                     {
                         icon: "game",
                         title: "Генерация упражнений",
                         desc: "Задания на грамматику и лексику.",
                         prompt: "Создай 5 упражнений на отработку темы '[тема]' для [укажите язык], уровень [A1-C2]. Включи: 1) заполнение пропусков, 2) перевод фраз, 3) составление предложений. Добавь ключи.",
-                        shots: [{ file: "images/shot-lang-9.png", cap: "Сгенерированные грамматические упражнения с ключами" }]
+                        shots: [{ file: "images/shot-lang-4.png", cap: "Пример сгенерированного грамматического упражнения с ключами" }]
                     }
                 ]
             },
@@ -523,19 +520,19 @@
                             "Добавьте тайминг для каждого этапа (например, 5 мин, 10 мин).",
                             "Проверьте наличие разнообразия активностей (pair work, individual)."
                         ],
-                        shots: [{ file: "images/shot-lang-3.png", cap: "Lesson plan с таймингом и целями" }]
+                        shots: [{ file: "images/shot-lang-5.png", cap: "Lesson plan с таймингом и целями" }]
                     },
                     {
                         icon: "target",
                         title: "Рабочий лист (Worksheet)",
                         desc: "Структура заданий для печати.",
                         prompt: "Создай структуру рабочего листа для [укажите язык], тема '[тема]', уровень [класс/уровень]. Включи заголовок, инструкцию, 3 блока заданий разных типов, рефлексивный вопрос в конце.",
-                        shots: [{ file: "images/shot-lang-4.png", cap: "Текстовая структура рабочего листа" }]
+                        shots: [{ file: "images/shot-lang-6.png", cap: "Текстовая структура рабочего листа" }]
                     },
                     {
                         icon: "link",
                         title: "Презентации",
-                        desc: "Сервисы для быстрого создания визуальных материалов.",
+                        desc: "Где оформить материалы красиво.",
                         links: [
                             { label: "Gamma App", url: "https://gamma.app/", same: false },
                             { label: "Prezi", url: "https://prezi.com/", same: false }
@@ -554,7 +551,7 @@
                         links: [
                             { label: "Suno AI", url: "https://suno.com/", same: false }
                         ],
-                        shots: [{ file: "images/shot-lang-10.png", cap: "Интерфейс Suno AI с промтом для генерации песни" }]
+                        shots: [{ file: "images/shot-lang-8.png", cap: "Интерфейс Suno AI с сгенерированным текстом песни" }]
                     },
                     {
                         icon: "rocket",
@@ -572,7 +569,7 @@
                             { label: "Vidnoz", url: "https://www.vidnoz.com/", same: false },
                             { label: "Visper", url: "https://visper.tech/", same: false }
                         ],
-                        shots: [{ file: "images/shot-lang-5.png", cap: "Интерфейс генератора речи/видео" }]
+                        shots: [{ file: "images/shot-lang-7.png", cap: "Интерфейс генератора речи/видео" }]
                     }
                 ]
             },
@@ -583,46 +580,47 @@
                         icon: "game",
                         title: "Вопросы для LearningApps/CoreApp",
                         desc: "Готовый формат для импорта.",
-                        prompt: "Создай 10 вопросов по теме '[тема]' для [укажите язык]. Формат: Вопрос | Вариант 1 | Вариант 2 | Правильный ответ | Пояснение. Подготовь всё для импорта в [указанный сервис: LearningApps или CoreApp]."
+                        prompt: "Создай 10 вопросов по теме '[тема]' для [укажите язык]. Подготовь всё для импорта в [указанный сервис: LearningApps или CoreApp]. Формат: Вопрос | Вариант 1 | Вариант 2 | Правильный ответ | Пояснение."
                     },
                     {
                         icon: "code",
                         title: "HTML-квиз / Рабочий лист",
                         desc: "Простой интерактив без внешних платформ.",
                         prompt: "Напиши HTML+JS код простого теста из 5 вопросов по теме '[тема]' для [укажите язык]. Вопросы должны появляться по одному, после ответа показывать правильный вариант и счетчик очков.",
-                        shots: [{ file: "images/shot-lang-6.png", cap: "Пример HTML-квиза" }]
+                        shots: [{ file: "images/shot-lang-9.png", cap: "Пример HTML-квиза" }]
                     }
                 ]
             },
             analysis: {
-                intro: "Обработка результатов и методическая экспертиза материалов и уроков.",
+                intro: "Обработка результатов и методическая экспертиза.",
                 cards: [
                     {
                         icon: "chart",
                         title: "Анализ ошибок (Контрольные)",
                         desc: "Выявление пробелов в знаниях.",
                         prompt: "Проанализируй список типичных ошибок учеников в работе по теме '[тема]' ([укажите язык]). Сгруппируй их по категориям (лексика, грамматика, орфография) и предложи 3 упражнения для коррекции каждой группы.",
-                        shots: [{ file: "images/shot-lang-7.png", cap: "Анализ типичных ошибок" }]
+                        shots: [{ file: "images/shot-lang-10.png", cap: "Анализ типичных ошибок в эссе/контрольной" }]
                     },
                     {
                         icon: "book",
                         title: "Методический анализ урока",
                         desc: "Экспертиза lesson plan.",
                         prompt: "Оцени этот план урока с точки зрения методистики: соответствие целей и заданий, логика этапов, время на речь учеников (STT vs TTT), разнообразие форм работы. Предложи улучшения.\n\nПлан: [Вставьте план]",
-                        shots: [{ file: "images/shot-lang-11.png", cap: "Методический анализ плана урока" }]
+                        shots: [{ file: "images/shot-lang-11.png", cap: "Методический анализ плана урока нейросетью" }]
                     },
                     {
                         icon: "film",
                         title: "Анализ урока (Аудио)",
-                        desc: "Алгоритм работы с записью занятия.",
+                        desc: "Экспертиза по аудиозаписи занятия.",
                         steps: [
-                            "Запишите аудио урока или используйте готовую запись.",
-                            "Загрузите аудиофайл или его текстовую расшифровку (транскрипт) в сервис.",
-                            "Добавьте промт: 'Проанализируй транскрипт урока. Оцени соотношение речи учителя и учеников (TTT/STT), количество открытых вопросов, этапы урока и дай 3 рекомендации по улучшению'.",
-                            "Получите структурированный отчет для рефлексии."
+                            "Запишите аудио урока (или используйте готовую запись).",
+                            "Загрузите аудиофайл в сервис «Ассистент преподавателя».",
+                            "Используйте промт для транскрибации и методического разбора.",
+                            "Получите текстовый отчет с таймингом и рекомендациями."
                         ],
+                        prompt: "Проанализируй транскрипцию урока. Оцени: соотношение речи учителя и учеников (TTT/STT), выполнение целей урока, логику этапов. Дай 3 конкретные рекомендации учителю.\n\nТранскрипция: [вставьте текст]",
                         links: [
-                            { label: "Ассистент преподавателя (edu-assist.ru)", url: "https://edu-assist.ru/", same: false }
+                            { label: "Ассистент преподавателя", url: "https://edu-assist.ru/", same: false }
                         ]
                     }
                 ]
@@ -677,6 +675,7 @@
             data.cards.forEach(card => {
                 html += `<div class="card">`;
                 html += `<div class="card-header"><span class="card-icon">${ICONS[card.icon] || '💡'}</span><h3 class="card-title">${card.title}</h3></div>`;
+                
                 if (card.desc) html += `<p class="card-desc">${card.desc}</p>`;
 
                 if (card.steps && card.steps.length > 0) {
@@ -756,4 +755,57 @@
             alert("Файл " + src + " еще не загружен. Поместите его в папку images/");
         }
 
-        function closeLightbox()
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeBtn').textContent = isDark ? '🌙 Тема' : '☀️ Тема';
+        });
+
+        function generateConsPrompt() {
+            const lang = document.getElementById('consLang').value;
+            const level = document.getElementById('consLevel').value;
+            const topic = document.getElementById('consTopic').value || '[укажите тему урока]';
+            const format = document.getElementById('consFormat').value;
+            const output = document.getElementById('consOutput').value;
+            
+            let basePrompt = "";
+            if (format.includes("упражнение")) basePrompt = "Создай серию упражнений";
+            else if (format.includes("текста")) basePrompt = "Адаптируй предоставленный текст";
+            else if (format.includes("эссе")) basePrompt = "Проверь и оцени письменную работу";
+            else if (format.includes("диалога")) basePrompt = "Напиши сценарий диалога";
+            else if (format.includes("квиза")) basePrompt = "Сгенерируй вопросы для викторины";
+            else if (format.includes("HTML")) basePrompt = "Напиши HTML/JS код для";
+            else basePrompt = "Подготовь материал:";
+
+            const result = `${basePrompt} на языке: ${lang}.
+Тема урока: ${topic}.
+Целевая аудитория: ${level}.
+Тип материала: ${format}.
+Требуемый формат вывода: ${output}.
+Добавь методические рекомендации для учителя.`;
+
+            document.getElementById('consResult').textContent = result;
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1);
+            if (TABS.find(t => t.id === hash)) {
+                currentTab = hash;
+                renderApp();
+            }
+        });
+
+        if(window.location.hash) {
+            const hash = window.location.hash.substring(1);
+            if(TABS.find(t=>t.id===hash)) currentTab = hash;
+        }
+
+        renderApp();
+    </script>
+</body>
+</html>
